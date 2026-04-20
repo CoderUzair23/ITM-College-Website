@@ -1,0 +1,47 @@
+@{
+    ViewData["Title"] = "Contact Us";
+}
+
+<section class="itm-page-hero">
+    <div class="container text-center">
+        <h1 class="itm-page-hero-title">Contact Us</h1>
+        <p class="itm-page-hero-sub">We are here to help. Reach out to us at any of our campuses.</p>
+    </div>
+</section>
+
+<section class="itm-section">
+    <div class="container">
+        <div class="row justify-content-center">
+            <!-- Main Campus -->
+            <div class="col-md-8 col-lg-6">
+                <div class="itm-contact-card text-center p-5">
+                    <div class="itm-contact-icon mx-auto"><i class="bi bi-building-fill"></i></div>
+                    <h4 class="fw-bold mt-3">ITM College Campus</h4>
+                    <p class="text-muted mb-4">Shaping Futures across Larkana</p>
+                    <ul class="list-unstyled text-muted mt-3 fs-5">
+                        <li class="mb-3"><i class="bi bi-geo-alt-fill itm-gold me-2"></i>Bander Road Larkana</li>
+                        <li class="mb-3"><i class="bi bi-telephone-fill itm-gold me-2"></i>+92 3332875018</li>
+                        <li class="mb-3"><i class="bi bi-envelope-fill itm-gold me-2"></i>uzairsoomro73@gmail.com</li>
+                        <li><i class="bi bi-clock-fill itm-gold me-2"></i>Mon–Sat: 9:00 AM – 5:00 PM</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Quick Actions -->
+        <div class="row g-4 mt-4 text-center justify-content-center">
+            <div class="col-md-4">
+                <a asp-controller="Feedback" asp-action="Index" class="btn itm-btn-gold w-100 py-3">
+                    <i class="bi bi-chat-dots-fill d-block fs-3 mb-2"></i>
+                    Send Feedback
+                </a>
+            </div>
+            <div class="col-md-4">
+                <a asp-controller="Admission" asp-action="Index" class="btn itm-btn-outline-navy w-100 py-3">
+                    <i class="bi bi-pencil-square d-block fs-3 mb-2"></i>
+                    Apply for Admission
+                </a>
+            </div>
+        </div>
+    </div>
+</section>

@@ -1,0 +1,67 @@
+@model ITMCollege.ViewModels.SubjectSelectionViewModel
+@{
+    ViewData["Title"] = "Subject Selection";
+}
+
+<section class="itm-page-hero">
+    <div class="container text-center">
+        <h1 class="itm-page-hero-title">Subject Selection</h1>
+        <p class="itm-page-hero-sub">Please choose your subjects for the upcoming academic year.</p>
+    </div>
+</section>
+
+<section class="itm-section">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-lg-6">
+                <div class="alert alert-success mb-4">
+                    <i class="bi bi-check-circle-fill me-2"></i>
+                    <strong>Admission ID:</strong> @Model.StudentId — Congratulations on your acceptance!
+                </div>
+                <form asp-action="SaveSubjects" method="post" class="itm-form-card">
+                    @Html.AntiForgeryToken()
+                    <input asp-for="StudentId" type="hidden" />
+                    <div asp-validation-summary="ModelOnly" class="alert alert-danger py-2 small"></div>
+
+                    <div class="itm-form-section">
+                        <h5 class="itm-form-section-title"><i class="bi bi-journal-bookmark me-2"></i>Choose Your Subjects</h5>
+                        <div class="mb-3">
+                            <label asp-for="SpecializedSubject" class="form-label itm-label"></label>
+                            <select asp-for="SpecializedSubject" class="form-select itm-input">
+                                <option value="">-- Select Specialized Subject --</option>
+                                <option>Organic Chemistry</option>
+                                <option>Macroeconomics</option>
+                                <option>Cognitive Psychology</option>
+                                <option>Advanced Calculus</option>
+                                <option>French Language & Literature</option>
+                                <option>Structural Geology</option>
+                            </select>
+                            <span asp-validation-for="SpecializedSubject" class="text-danger small"></span>
+                        </div>
+                        <div class="mb-3">
+                            <label asp-for="OptionalSubject" class="form-label itm-label"></label>
+                            <select asp-for="OptionalSubject" class="form-select itm-input">
+                                <option value="">-- Select Optional Subject --</option>
+                                <option>Environmental Science</option>
+                                <option>Computer Applications</option>
+                                <option>Statistics</option>
+                                <option>History of Science</option>
+                                <option>Entrepreneurship</option>
+                                <option>Philosophy</option>
+                            </select>
+                            <span asp-validation-for="OptionalSubject" class="text-danger small"></span>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn itm-btn-gold w-100 btn-lg">
+                        <i class="bi bi-check2-circle me-2"></i>Confirm Subject Selection
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+</section>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

@@ -1,0 +1,218 @@
+@model ITMCollege.ViewModels.HomeViewModel
+@{
+    ViewData["Title"] = "Home";
+}
+
+<!-- ── Hero Section ──────────────────────────────────────────────────────────── -->
+<section class="itm-hero">
+    <div class="itm-hero-overlay"></div>
+    <div class="container position-relative">
+        <div class="row justify-content-center text-center">
+            <div class="col-lg-8">
+                <p class="itm-hero-eyebrow">Welcome to</p>
+                <h1 class="itm-hero-title">ITM College</h1>
+                <p class="itm-hero-subtitle">Shaping Futures • Building Leaders • Inspiring Excellence</p>
+                <p class="itm-hero-desc">
+                    Established in 1985, ITM College has been a beacon of academic excellence,
+                    nurturing generations of students across science, arts, and commerce.
+                </p>
+                <div class="d-flex gap-3 justify-content-center flex-wrap mt-4">
+                    <a asp-controller="Admission" asp-action="Index" class="btn itm-btn-gold btn-lg px-4">
+                        <i class="bi bi-pencil-square me-2"></i>Apply for Admission
+                    </a>
+                    <a asp-controller="Admission" asp-action="Status" class="btn btn-outline-light btn-lg px-4">
+                        <i class="bi bi-search me-2"></i>Check Status
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ── Stats Strip ───────────────────────────────────────────────────────────── -->
+<section class="itm-stats-strip">
+    <div class="container">
+        <div class="row g-0 text-center">
+            <div class="col-6 col-md-3 itm-stat-item">
+                <div class="itm-stat-number">38+</div>
+                <div class="itm-stat-label">Years of Excellence</div>
+            </div>
+            <div class="col-6 col-md-3 itm-stat-item">
+                <div class="itm-stat-number">6</div>
+                <div class="itm-stat-label">Departments</div>
+            </div>
+            <div class="col-6 col-md-3 itm-stat-item">
+                <div class="itm-stat-number">5000+</div>
+                <div class="itm-stat-label">Alumni Worldwide</div>
+            </div>
+            <div class="col-6 col-md-3 itm-stat-item">
+                <div class="itm-stat-number">100%</div>
+                <div class="itm-stat-label">Placement Record</div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ── Upcoming Events ───────────────────────────────────────────────────────── -->
+@if (Model.UpcomingEvents.Any())
+{
+    <section class="itm-section">
+        <div class="container">
+            <div class="itm-section-header">
+                <span class="itm-section-tag">What's Happening</span>
+                <h2 class="itm-section-title">Upcoming Events</h2>
+                <p class="itm-section-subtitle">Don't miss out on our exciting campus activities and programmes.</p>
+            </div>
+            <div class="row g-4">
+                @foreach (var ev in Model.UpcomingEvents)
+                {
+                    <div class="col-md-6 col-lg-3">
+                        @await Html.PartialAsync("_EventCard", ev)
+                    </div>
+                }
+            </div>
+        </div>
+    </section>
+}
+
+<!-- ── Achievements ──────────────────────────────────────────────────────────── -->
+@if (Model.Achievements.Any())
+{
+    <section class="itm-section itm-section-alt">
+        <div class="container">
+            <div class="itm-section-header">
+                <span class="itm-section-tag">Our Pride</span>
+                <h2 class="itm-section-title">Achievements</h2>
+                <p class="itm-section-subtitle">Milestones that define our commitment to excellence.</p>
+            </div>
+            <div class="row g-4 justify-content-center">
+                @foreach (var ach in Model.Achievements)
+                {
+                    <div class="col-md-4">
+                        <div class="itm-achievement-card">
+                            <div class="itm-achievement-icon"><i class="bi bi-trophy-fill"></i></div>
+                            <h5 class="fw-bold my-2">@ach.Title</h5>
+                            <p class="text-muted small mb-2">@ach.Description</p>
+                            <span class="itm-badge-gold">@ach.Date.ToString("MMMM yyyy")</span>
+                        </div>
+                    </div>
+                }
+            </div>
+        </div>
+    </section>
+}
+
+<!-- ── Latest Courses ────────────────────────────────────────────────────────── -->
+@if (Model.LatestCourses.Any())
+{
+    <section class="itm-section">
+        <div class="container">
+            <div class="itm-section-header">
+                <span class="itm-section-tag">Academics</span>
+                <h2 class="itm-section-title">Featured Courses</h2>
+                <p class="itm-section-subtitle">Discover programmes designed to launch your career.</p>
+            </div>
+            <div class="row g-4">
+                @foreach (var course in Model.LatestCourses)
+                {
+                    <div class="col-md-4">
+                        @await Html.PartialAsync("_CourseCard", course)
+                    </div>
+                }
+            </div>
+            <div class="text-center mt-4">
+                <a asp-controller="Courses" asp-action="Index" class="btn itm-btn-outline-navy px-4">
+                    View All Courses <i class="bi bi-arrow-right ms-1"></i>
+                </a>
+            </div>
+        </div>
+    </section>
+}
+
+<!-- ── Merit List ────────────────────────────────────────────────────────────── -->
+@if (Model.MeritList.Any())
+{
+    <section class="itm-section itm-section-alt">
+        <div class="container">
+            <div class="itm-section-header">
+                <span class="itm-section-tag">Admissions</span>
+                <h2 class="itm-section-title">Merit List</h2>
+                <p class="itm-section-subtitle">Congratulations to our accepted students!</p>
+            </div>
+            <div class="table-responsive itm-table-wrap">
+                <table class="table itm-merit-table">
+                    <thead>
+                        <tr>
+                            <th>#</th>
+                            <th>Student ID</th>
+                            <th>Name</th>
+                            <th>Stream</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @{ int rank = 1; }
+                        @foreach (var s in Model.MeritList)
+                        {
+                            <tr>
+                                <td><span class="itm-rank-badge">@rank</span></td>
+                                <td><code>@s.StudentId</code></td>
+                                <td class="fw-semibold">@s.Name</td>
+                                <td>@s.AdmissionFor</td>
+                                <td><span class="badge bg-success">Accepted</span></td>
+                            </tr>
+                            rank++;
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+}
+
+<!-- ── Quick Links ───────────────────────────────────────────────────────────── -->
+<section class="itm-section itm-quicklinks-section">
+    <div class="container">
+        <div class="itm-section-header">
+            <h2 class="itm-section-title text-white">Quick Access</h2>
+        </div>
+        <div class="row g-3 justify-content-center">
+            <div class="col-6 col-sm-4 col-md-3 col-lg-2">
+                <a asp-controller="Admission" asp-action="Index" class="itm-quicklink-card">
+                    <i class="bi bi-pencil-square"></i>
+                    <span>Apply Now</span>
+                </a>
+            </div>
+            <div class="col-6 col-sm-4 col-md-3 col-lg-2">
+                <a asp-controller="Admission" asp-action="Status" class="itm-quicklink-card">
+                    <i class="bi bi-search"></i>
+                    <span>Check Status</span>
+                </a>
+            </div>
+            <div class="col-6 col-sm-4 col-md-3 col-lg-2">
+                <a asp-controller="Courses" asp-action="Index" class="itm-quicklink-card">
+                    <i class="bi bi-book"></i>
+                    <span>Courses</span>
+                </a>
+            </div>
+            <div class="col-6 col-sm-4 col-md-3 col-lg-2">
+                <a asp-controller="Faculty" asp-action="Index" class="itm-quicklink-card">
+                    <i class="bi bi-people"></i>
+                    <span>Faculty</span>
+                </a>
+            </div>
+            <div class="col-6 col-sm-4 col-md-3 col-lg-2">
+                <a asp-controller="StudentRegistration" asp-action="Index" class="itm-quicklink-card">
+                    <i class="bi bi-person-badge"></i>
+                    <span>Student Portal</span>
+                </a>
+            </div>
+            <div class="col-6 col-sm-4 col-md-3 col-lg-2">
+                <a asp-controller="Contact" asp-action="Index" class="itm-quicklink-card">
+                    <i class="bi bi-telephone"></i>
+                    <span>Contact Us</span>
+                </a>
+            </div>
+        </div>
+    </div>
+</section>

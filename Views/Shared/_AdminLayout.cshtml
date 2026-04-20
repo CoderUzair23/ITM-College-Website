@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - ITM Admin Panel</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" />
+    <link rel="stylesheet" href="~/css/itm.css" asp-append-version="true" />
+</head>
+<body class="admin-body">
+
+<div class="d-flex" id="adminWrapper">
+
+    <!-- ── Sidebar ─────────────────────────────────────────── -->
+    <nav class="admin-sidebar d-flex flex-column" id="adminSidebar">
+        <div class="admin-sidebar-brand">
+            <div class="itm-logo-icon-sm">ITM</div>
+            <div>
+                <div class="fw-bold text-white">ITM College</div>
+                <div class="small text-white-50">Admin Panel</div>
+            </div>
+        </div>
+
+        <ul class="nav flex-column admin-nav mt-2 px-2">
+            <li class="nav-item">
+                <a class="admin-nav-link @(ViewContext.RouteData.Values["action"]?.ToString() == "Dashboard" ? "active" : "")"
+                   asp-controller="Admin" asp-action="Dashboard">
+                    <i class="bi bi-speedometer2"></i> Dashboard
+                </a>
+            </li>
+            <li class="admin-nav-section">Admissions</li>
+            <li class="nav-item">
+                <a class="admin-nav-link @(ViewContext.RouteData.Values["action"]?.ToString()!.StartsWith("ManageAdmissions") == true ? "active" : "")"
+                   asp-controller="Admin" asp-action="ManageAdmissions">
+                    <i class="bi bi-file-earmark-person"></i> Admissions
+                </a>
+            </li>
+            <li class="admin-nav-section">Content</li>
+            <li class="nav-item">
+                <a class="admin-nav-link @(ViewContext.RouteData.Values["action"]?.ToString()!.Contains("Event") == true ? "active" : "")"
+                   asp-controller="Admin" asp-action="ManageEvents">
+                    <i class="bi bi-calendar-event"></i> Events
+                </a>
+            </li>
+            <li class="nav-item">
+                <a class="admin-nav-link @(ViewContext.RouteData.Values["action"]?.ToString()!.Contains("Achievement") == true ? "active" : "")"
+                   asp-controller="Admin" asp-action="ManageAchievements">
+                    <i class="bi bi-trophy"></i> Achievements
+                </a>
+            </li>
+            <li class="admin-nav-section">Academic</li>
+            <li class="nav-item">
+                <a class="admin-nav-link @(ViewContext.RouteData.Values["action"]?.ToString()!.Contains("Course") == true ? "active" : "")"
+                   asp-controller="Admin" asp-action="ManageCourses">
+                    <i class="bi bi-book"></i> Courses
+                </a>
+            </li>
+            <li class="nav-item">
+                <a class="admin-nav-link @(ViewContext.RouteData.Values["action"]?.ToString()!.Contains("Department") == true ? "active" : "")"
+                   asp-controller="Admin" asp-action="ManageDepartments">
+                    <i class="bi bi-building"></i> Departments
+                </a>
+            </li>
+            <li class="nav-item">
+                <a class="admin-nav-link @(ViewContext.RouteData.Values["action"]?.ToString()!.Contains("Faculty") == true ? "active" : "")"
+                   asp-controller="Admin" asp-action="ManageFaculty">
+                    <i class="bi bi-people"></i> Faculty
+                </a>
+            </li>
+            <li class="nav-item">
+                <a class="admin-nav-link @(ViewContext.RouteData.Values["action"]?.ToString()!.Contains("Facilit") == true ? "active" : "")"
+                   asp-controller="Admin" asp-action="ManageFacilities">
+                    <i class="bi bi-buildings"></i> Facilities
+                </a>
+            </li>
+        </ul>
+
+        <div class="mt-auto px-3 pb-3">
+            <a asp-controller="Home" asp-action="Index" class="admin-nav-link w-100 mb-2" target="_blank">
+                <i class="bi bi-globe"></i> View Site
+            </a>
+            <form asp-controller="Admin" asp-action="Logout" method="post" class="d-inline w-100">
+                @Html.AntiForgeryToken()
+                <button type="submit" class="admin-nav-link w-100 border-0 bg-transparent text-start" style="color:#ff6b6b">
+                    <i class="bi bi-box-arrow-left"></i> Logout
+                </button>
+            </form>
+        </div>
+    </nav>
+
+    <!-- ── Main Content ─────────────────────────────────────── -->
+    <div class="admin-content flex-grow-1">
+        <!-- Top Bar -->
+        <div class="admin-topbar d-flex align-items-center justify-content-between px-4">
+            <button class="btn btn-sm btn-outline-secondary" id="sidebarToggle">
+                <i class="bi bi-list fs-5"></i>
+            </button>
+            <div class="d-flex align-items-center gap-3">
+                @if (TempData["Success"] != null)
+                {
+                    <span class="badge bg-success px-3 py-2"><i class="bi bi-check-circle me-1"></i>@TempData["Success"]</span>
+                }
+                @if (TempData["Error"] != null)
+                {
+                    <span class="badge bg-danger px-3 py-2"><i class="bi bi-exclamation-triangle me-1"></i>@TempData["Error"]</span>
+                }
+                <span class="admin-user-badge">
+                    <i class="bi bi-person-circle me-1"></i> @User.Identity!.Name
+                </span>
+            </div>
+        </div>
+
+        <!-- Page Body -->
+        <div class="admin-page-body">
+            @RenderBody()
+        </div>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<script src="~/js/itm.js" asp-append-version="true"></script>
+@await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

@@ -1,0 +1,72 @@
+@model ITMCollege.Models.RegisteredStudent
+@{
+    ViewData["Title"] = "Student Dashboard — " + Model.RegistrationId;
+}
+
+<section class="itm-section pt-4">
+    <div class="container">
+        <!-- Welcome Banner -->
+        <div class="itm-dashboard-banner mb-4">
+            <div class="d-flex align-items-center gap-3">
+                <div class="itm-portal-icon-lg"><i class="bi bi-person-circle"></i></div>
+                <div>
+                    <h3 class="fw-bold text-white mb-0">Welcome, @Model.Name!</h3>
+                    <p class="text-white-50 mb-0">ID: @Model.RegistrationId &nbsp;|&nbsp; @Model.Email &nbsp;|&nbsp; @Model.Phone</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="row g-4">
+            <!-- College Updates -->
+            <div class="col-lg-4">
+                <div class="itm-dashboard-widget">
+                    <div class="itm-widget-header"><i class="bi bi-megaphone-fill me-2"></i>College Updates</div>
+                    <ul class="itm-notice-list">
+                        <li><span class="itm-notice-date">Apr 20</span> Annual report submission deadline extended</li>
+                        <li><span class="itm-notice-date">Apr 18</span> Cultural fest registrations open</li>
+                        <li><span class="itm-notice-date">Apr 15</span> Library extended hours during exam week</li>
+                        <li><span class="itm-notice-date">Apr 10</span> Hostel maintenance schedule released</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Assignment Notices -->
+            <div class="col-lg-4">
+                <div class="itm-dashboard-widget">
+                    <div class="itm-widget-header"><i class="bi bi-journal-check me-2"></i>Assignments Due</div>
+                    <ul class="itm-notice-list">
+                        <li><span class="itm-notice-date badge bg-danger me-1">Due Apr 22</span>Chemistry Lab Report — Unit 4</li>
+                        <li><span class="itm-notice-date badge bg-warning text-dark me-1">Due Apr 25</span>Economics Essay — Market Structures</li>
+                        <li><span class="itm-notice-date badge bg-warning text-dark me-1">Due Apr 28</span>Mathematics Problem Set 7</li>
+                        <li><span class="itm-notice-date badge bg-success me-1">Submitted</span>Psychology Case Study</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Exam Timetable -->
+            <div class="col-lg-4">
+                <div class="itm-dashboard-widget">
+                    <div class="itm-widget-header"><i class="bi bi-calendar3 me-2"></i>Exam Timetable</div>
+                    <table class="table table-sm table-hover small">
+                        <thead class="table-light">
+                            <tr><th>Date</th><th>Subject</th><th>Time</th></tr>
+                        </thead>
+                        <tbody>
+                            <tr><td>May 5</td><td>Chemistry</td><td>10am</td></tr>
+                            <tr><td>May 7</td><td>Economics</td><td>10am</td></tr>
+                            <tr><td>May 9</td><td>Psychology</td><td>2pm</td></tr>
+                            <tr><td>May 12</td><td>Mathematics</td><td>10am</td></tr>
+                            <tr><td>May 14</td><td>French</td><td>2pm</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <div class="text-center mt-4">
+            <a asp-controller="Home" asp-action="Index" class="btn itm-btn-outline-navy px-4">
+                <i class="bi bi-house me-2"></i>Back to Home
+            </a>
+        </div>
+    </div>
+</section>

@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="ITM College - Shaping Futures, Building Leaders. Explore courses, departments, faculty, and online admission." />
+    <title>@ViewData["Title"] - ITM College</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" />
+    <link rel="stylesheet" href="~/css/itm.css" asp-append-version="true" />
+</head>
+<body>
+
+<!-- ── Top Bar ─────────────────────────────────────────────── -->
+<div class="itm-topbar">
+    <div class="container d-flex justify-content-between align-items-center">
+        <span><i class="bi bi-envelope-fill me-1"></i> uzairsoomro73@gmail.com &nbsp;|&nbsp; <i class="bi bi-telephone-fill me-1"></i> +92 3332875018</span>
+        <span><i class="bi bi-clock me-1"></i> Mon–Sat: 9:00 AM – 5:00 PM</span>
+    </div>
+</div>
+
+<!-- ── Navbar ──────────────────────────────────────────────── -->
+<nav class="navbar navbar-expand-lg itm-navbar sticky-top" id="mainNav">
+    <div class="container">
+        <a class="navbar-brand d-flex align-items-center gap-2" asp-controller="Home" asp-action="Index">
+            <div class="itm-logo-icon">
+                <span>ITM</span>
+            </div>
+            <div>
+                <div class="itm-brand-name">ITM College</div>
+                <div class="itm-brand-tagline">Shaping Futures</div>
+            </div>
+        </a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"
+                aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarNav">
+            <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-1">
+                <li class="nav-item">
+                    <a class="nav-link" asp-controller="Home" asp-action="Index">HOME</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" asp-controller="Courses" asp-action="Index">COURSES</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" asp-controller="StudentRegistration" asp-action="Index">STUDENT PORTAL</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" asp-controller="Departments" asp-action="Index">DEPARTMENTS</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" asp-controller="Faculty" asp-action="Index">FACULTY</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" asp-controller="Facilities" asp-action="Index">FACILITIES</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" asp-controller="Admission" asp-action="Index">ADMISSION</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" asp-controller="Contact" asp-action="Index">CONTACT</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" asp-controller="Feedback" asp-action="Index">FEEDBACK</a>
+                </li>
+                <li class="nav-item ms-lg-2">
+                    <a class="btn itm-btn-admin" asp-controller="Admin" asp-action="Login">
+                        <i class="bi bi-shield-lock me-1"></i>ADMIN
+                    </a>
+                </li>
+            </ul>
+        </div>
+    </div>
+</nav>
+
+<!-- ── Alert Messages ──────────────────────────────────────── -->
+@if (TempData["Success"] != null)
+{
+    <div class="alert alert-success alert-dismissible fade show m-0 rounded-0 border-0 text-center py-2" role="alert">
+        <i class="bi bi-check-circle-fill me-2"></i>@TempData["Success"]
+        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+    </div>
+}
+@if (TempData["Error"] != null)
+{
+    <div class="alert alert-danger alert-dismissible fade show m-0 rounded-0 border-0 text-center py-2" role="alert">
+        <i class="bi bi-exclamation-triangle-fill me-2"></i>@TempData["Error"]
+        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+    </div>
+}
+@if (TempData["Info"] != null)
+{
+    <div class="alert alert-info alert-dismissible fade show m-0 rounded-0 border-0 text-center py-2" role="alert">
+        <i class="bi bi-info-circle-fill me-2"></i>@TempData["Info"]
+        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+    </div>
+}
+
+<!-- ── Page Content ────────────────────────────────────────── -->
+<main>
+    @RenderBody()
+</main>
+
+<!-- ── Footer ─────────────────────────────────────────────── -->
+<footer class="itm-footer">
+    <div class="container">
+        <div class="row g-4">
+            <div class="col-lg-4">
+                <h5 class="itm-footer-brand">ITM College</h5>
+                <p class="text-white-50 small">Committed to academic excellence and holistic development since 1985. Shaping leaders for tomorrow's world.</p>
+                <div class="d-flex gap-3 mt-3">
+                    <a href="#" class="itm-social-link"><i class="bi bi-facebook"></i></a>
+                    <a href="#" class="itm-social-link"><i class="bi bi-twitter-x"></i></a>
+                    <a href="#" class="itm-social-link"><i class="bi bi-instagram"></i></a>
+                    <a href="#" class="itm-social-link"><i class="bi bi-linkedin"></i></a>
+                    <a href="#" class="itm-social-link"><i class="bi bi-youtube"></i></a>
+                </div>
+            </div>
+            <div class="col-lg-2 col-md-4">
+                <h6 class="text-uppercase fw-semibold mb-3 itm-footer-heading">Quick Links</h6>
+                <ul class="list-unstyled small">
+                    <li><a asp-controller="Home" asp-action="Index" class="itm-footer-link">Home</a></li>
+                    <li><a asp-controller="Courses" asp-action="Index" class="itm-footer-link">Courses</a></li>
+                    <li><a asp-controller="Departments" asp-action="Index" class="itm-footer-link">Departments</a></li>
+                    <li><a asp-controller="Faculty" asp-action="Index" class="itm-footer-link">Faculty</a></li>
+                    <li><a asp-controller="Facilities" asp-action="Index" class="itm-footer-link">Facilities</a></li>
+                </ul>
+            </div>
+            <div class="col-lg-2 col-md-4">
+                <h6 class="text-uppercase fw-semibold mb-3 itm-footer-heading">Admissions</h6>
+                <ul class="list-unstyled small">
+                    <li><a asp-controller="Admission" asp-action="Index" class="itm-footer-link">Apply Online</a></li>
+                    <li><a asp-controller="Admission" asp-action="Status" class="itm-footer-link">Check Status</a></li>
+                    <li><a asp-controller="StudentRegistration" asp-action="Index" class="itm-footer-link">Student Portal</a></li>
+                    <li><a asp-controller="Feedback" asp-action="Index" class="itm-footer-link">Feedback</a></li>
+                    <li><a asp-controller="Contact" asp-action="Index" class="itm-footer-link">Contact Us</a></li>
+                </ul>
+            </div>
+            <div class="col-lg-4 col-md-4">
+                <h6 class="text-uppercase fw-semibold mb-3 itm-footer-heading">Contact</h6>
+                <ul class="list-unstyled small text-white-50">
+                    <li class="mb-2"><i class="bi bi-geo-alt-fill me-2 itm-gold"></i>Bander Road Larkana</li>
+                    <li class="mb-2"><i class="bi bi-telephone-fill me-2 itm-gold"></i>+92 3332875018</li>
+                    <li class="mb-2"><i class="bi bi-envelope-fill me-2 itm-gold"></i>uzairsoomro73@gmail.com</li>
+                    <li><i class="bi bi-clock-fill me-2 itm-gold"></i>Mon–Sat: 9:00 AM – 5:00 PM</li>
+                </ul>
+            </div>
+        </div>
+        <hr class="border-secondary my-4" />
+        <div class="text-center text-white-50 small">
+            &copy; @DateTime.Now.Year ITM College. All rights reserved. &nbsp;|&nbsp; Project is designed by Uzair.
+        </div>
+    </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<script src="~/js/itm.js" asp-append-version="true"></script>
+@await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

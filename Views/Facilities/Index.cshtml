@@ -1,0 +1,41 @@
+@model IEnumerable<ITMCollege.Models.Facility>
+@{
+    ViewData["Title"] = "Facilities";
+}
+
+<section class="itm-page-hero">
+    <div class="container text-center">
+        <h1 class="itm-page-hero-title">Our Facilities</h1>
+        <p class="itm-page-hero-sub">World-class infrastructure to support learning, sport, and student life.</p>
+    </div>
+</section>
+
+<section class="itm-section">
+    <div class="container">
+        <div class="row g-4">
+            @foreach (var facility in Model)
+            {
+                <div class="col-md-6 col-lg-4">
+                    <div class="itm-facility-card h-100">
+                        <div class="itm-facility-img-wrap">
+                            @if (!string.IsNullOrEmpty(facility.ImageUrl))
+                            {
+                                <img src="@facility.ImageUrl" alt="@facility.FacilityName" class="itm-facility-img" />
+                            }
+                            else
+                            {
+                                <div class="itm-facility-img-placeholder">
+                                    <i class="bi bi-buildings display-3 text-white-50"></i>
+                                </div>
+                            }
+                        </div>
+                        <div class="itm-facility-body">
+                            <h5 class="fw-bold mb-2">@facility.FacilityName</h5>
+                            <p class="text-muted small mb-0">@facility.Description</p>
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+    </div>
+</section>

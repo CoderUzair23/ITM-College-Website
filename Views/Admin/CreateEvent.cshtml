@@ -1,0 +1,48 @@
+@model ITMCollege.Models.Event
+@{
+    bool isEdit = Model.EventId != 0;
+    ViewData["Title"] = isEdit ? "Edit Event" : "Create Event";
+    Layout = "_AdminLayout";
+}
+
+<div class="admin-page-header">
+    <h2 class="fw-bold mb-0"><i class="bi bi-calendar-event me-2"></i>@ViewData["Title"]</h2>
+</div>
+
+<div class="row">
+    <div class="col-lg-6">
+        <div class="itm-admin-form-card">
+            <form asp-action="@(isEdit ? "EditEvent" : "CreateEvent")" method="post">
+                @Html.AntiForgeryToken()
+                <div asp-validation-summary="ModelOnly" class="alert alert-danger py-2 small"></div>
+                @if (isEdit) { <input asp-for="EventId" type="hidden" /> }
+                <div class="mb-3">
+                    <label asp-for="Title" class="form-label itm-label"></label>
+                    <input asp-for="Title" class="form-control itm-input" placeholder="Event title" />
+                    <span asp-validation-for="Title" class="text-danger small"></span>
+                </div>
+                <div class="mb-3">
+                    <label asp-for="EventDate" class="form-label itm-label"></label>
+                    <input asp-for="EventDate" type="date" class="form-control itm-input" />
+                    <span asp-validation-for="EventDate" class="text-danger small"></span>
+                </div>
+                <div class="mb-3">
+                    <label asp-for="Description" class="form-label itm-label"></label>
+                    <textarea asp-for="Description" class="form-control itm-input" rows="4" placeholder="Event description…"></textarea>
+                    <span asp-validation-for="Description" class="text-danger small"></span>
+                </div>
+                <div class="mb-4">
+                    <label asp-for="ImageUrl" class="form-label itm-label"></label>
+                    <input asp-for="ImageUrl" class="form-control itm-input" placeholder="/images/events/example.jpg" />
+                </div>
+                <div class="d-flex gap-2">
+                    <button type="submit" class="btn itm-btn-gold px-4">
+                        <i class="bi bi-save me-1"></i>@(isEdit ? "Update Event" : "Create Event")
+                    </button>
+                    <a asp-action="ManageEvents" class="btn btn-outline-secondary px-4">Cancel</a>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+@section Scripts { <partial name="_ValidationScriptsPartial" /> }

@@ -1,0 +1,102 @@
+@model ITMCollege.Models.Student
+@using ITMCollege.Models
+@{
+    ViewData["Title"] = "Admission Form — " + Model.StudentId;
+    Layout = null; // Print-friendly, no layout
+}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <title>Admission Form — @Model.StudentId</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" />
+    <style>
+        body { font-family: 'Segoe UI', sans-serif; font-size: 14px; }
+        .print-header { background: #0a2463; color: #fff; padding: 20px; text-align: center; }
+        .print-header h2 { margin: 0; font-size: 1.6rem; }
+        .section-heading { background: #f0f4ff; padding: 8px 12px; font-weight: 600; border-left: 4px solid #0a2463; margin: 16px 0 8px; }
+        .field-row { display: flex; margin-bottom: 6px; }
+        .field-label { width: 200px; font-weight: 500; color: #555; }
+        .field-value { flex: 1; font-weight: 600; }
+        .status-badge { display: inline-block; padding: 4px 14px; border-radius: 20px; font-weight: 600; }
+        .status-Accepted { background: #d4edda; color: #155724; }
+        .footer-note { margin-top: 40px; font-size: 12px; color: #999; text-align: center; }
+        @@media print { .no-print { display: none; } }
+    </style>
+</head>
+<body>
+    <div class="print-header">
+        <h2>ITM College — Admission Form</h2>
+        <p class="mb-0 opacity-75">Official Admission Document | @DateTime.Now.Year–@(DateTime.Now.Year + 1)</p>
+    </div>
+
+    <div class="container py-3">
+        <div class="text-end mb-2">
+            <strong>Admission ID:</strong> <span class="text-primary fw-bold">@Model.StudentId</span>&nbsp;&nbsp;
+            <span class="status-badge status-@Model.Status">@Model.Status</span>
+        </div>
+
+        <div class="section-heading">Personal Information</div>
+        <div class="row">
+            <div class="col-6">
+                <div class="field-row"><span class="field-label">Name:</span><span class="field-value">@Model.Name</span></div>
+                <div class="field-row"><span class="field-label">Father's Name:</span><span class="field-value">@Model.FatherName</span></div>
+                <div class="field-row"><span class="field-label">Mother's Name:</span><span class="field-value">@Model.MotherName</span></div>
+                <div class="field-row"><span class="field-label">Date of Birth:</span><span class="field-value">@Model.DateOfBirth.ToString("dd MMMM yyyy")</span></div>
+            </div>
+            <div class="col-6">
+                <div class="field-row"><span class="field-label">Gender:</span><span class="field-value">@Model.Gender</span></div>
+                <div class="field-row"><span class="field-label">Admission For:</span><span class="field-value">@Model.AdmissionFor</span></div>
+                <div class="field-row"><span class="field-label">Applied On:</span><span class="field-value">@Model.CreatedAt.ToString("dd MMM yyyy")</span></div>
+            </div>
+        </div>
+        <div class="field-row"><span class="field-label">Residential Address:</span><span class="field-value">@Model.ResidentialAddress</span></div>
+        <div class="field-row"><span class="field-label">Permanent Address:</span><span class="field-value">@Model.PermanentAddress</span></div>
+
+        @if (Model.AcademicRecord != null)
+        {
+            <div class="section-heading">Academic Record</div>
+            <div class="row">
+                <div class="col-6">
+                    <div class="field-row"><span class="field-label">University/Board:</span><span class="field-value">@Model.AcademicRecord.University</span></div>
+                    <div class="field-row"><span class="field-label">Enrollment No.:</span><span class="field-value">@Model.AcademicRecord.EnrollmentNumber</span></div>
+                    <div class="field-row"><span class="field-label">Center:</span><span class="field-value">@Model.AcademicRecord.Center</span></div>
+                </div>
+                <div class="col-6">
+                    <div class="field-row"><span class="field-label">Stream:</span><span class="field-value">@Model.AcademicRecord.Stream</span></div>
+                    <div class="field-row"><span class="field-label">Field:</span><span class="field-value">@Model.AcademicRecord.Field</span></div>
+                    <div class="field-row"><span class="field-label">Marks:</span><span class="field-value">@Model.AcademicRecord.MarksSecured / @Model.AcademicRecord.OutOf</span></div>
+                    <div class="field-row"><span class="field-label">Class Obtained:</span><span class="field-value">@Model.AcademicRecord.ClassObtained</span></div>
+                </div>
+            </div>
+        }
+
+        @if (Model.SportsDetail != null)
+        {
+            <div class="section-heading">Sports Details</div>
+            <div class="field-row"><span class="field-label">Sport:</span><span class="field-value">@Model.SportsDetail.SportName</span></div>
+            <div class="field-row"><span class="field-label">Achievement:</span><span class="field-value">@Model.SportsDetail.Achievement</span></div>
+        }
+
+        @if (Model.SubjectSelection != null)
+        {
+            <div class="section-heading">Subject Selection</div>
+            <div class="field-row"><span class="field-label">Specialized Subject:</span><span class="field-value">@Model.SubjectSelection.SpecializedSubject</span></div>
+            <div class="field-row"><span class="field-label">Optional Subject:</span><span class="field-value">@Model.SubjectSelection.OptionalSubject</span></div>
+        }
+
+        <div class="footer-note">
+            This is a computer-generated admission form. | For queries contact: admissions@itmcollege.edu | ITM College © @DateTime.Now.Year
+        </div>
+
+        <div class="text-center mt-4 no-print">
+            <button onclick="window.print()" class="btn btn-primary px-5 me-2">
+                <i class="bi bi-printer me-2"></i>Print Form
+            </button>
+            <a asp-controller="Home" asp-action="Index" class="btn btn-outline-secondary px-5">Back to Home</a>
+        </div>
+    </div>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" />
+</body>
+</html>

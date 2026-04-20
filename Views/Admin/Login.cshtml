@@ -1,0 +1,68 @@
+@model ITMCollege.ViewModels.AdminLoginViewModel
+@{
+    ViewData["Title"] = "Admin Login";
+    Layout = null;
+}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Admin Login — ITM College</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" />
+    <link rel="stylesheet" href="~/css/itm.css" asp-append-version="true" />
+</head>
+<body class="admin-login-body">
+    <div class="admin-login-wrap">
+        <div class="admin-login-card">
+            <div class="admin-login-header">
+                <div class="itm-logo-icon mx-auto mb-3"><span>ITM</span></div>
+                <h2 class="fw-bold text-white mb-1">ITM College</h2>
+                <p class="text-white-50 mb-0">Admin Panel</p>
+            </div>
+            <div class="admin-login-body">
+                <form asp-action="Login" method="post">
+                    @Html.AntiForgeryToken()
+                    <div asp-validation-summary="All" class="alert alert-danger py-2 small"></div>
+                    <div class="mb-3">
+                        <label asp-for="Email" class="form-label itm-label">Email Address</label>
+                        <div class="input-group">
+                            <span class="input-group-text bg-light border-end-0"><i class="bi bi-envelope"></i></span>
+                            <input asp-for="Email" class="form-control itm-input border-start-0 ps-0"
+                                   placeholder="admin@itm.edu" autocomplete="username" />
+                        </div>
+                        <span asp-validation-for="Email" class="text-danger small"></span>
+                    </div>
+                    <div class="mb-4">
+                        <label asp-for="Password" class="form-label itm-label">Password</label>
+                        <div class="input-group">
+                            <span class="input-group-text bg-light border-end-0"><i class="bi bi-lock"></i></span>
+                            <input asp-for="Password" type="password" class="form-control itm-input border-start-0 ps-0"
+                                   placeholder="••••••••" autocomplete="current-password" />
+                        </div>
+                        <span asp-validation-for="Password" class="text-danger small"></span>
+                    </div>
+                    <div class="mb-4 form-check">
+                        <input asp-for="RememberMe" class="form-check-input" type="checkbox" id="rememberMe" />
+                        <label class="form-check-label text-muted small" for="rememberMe">Remember me for 8 hours</label>
+                    </div>
+                    <button type="submit" class="btn itm-btn-gold w-100 btn-lg fw-semibold">
+                        <i class="bi bi-shield-lock me-2"></i>Sign In to Admin Panel
+                    </button>
+                </form>
+                <div class="text-center mt-3">
+                    <a asp-controller="Home" asp-action="Index" class="text-muted small text-decoration-none">
+                        <i class="bi bi-arrow-left me-1"></i>Back to College Website
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <partial name="_ValidationScriptsPartial" />
+</body>
+</html>

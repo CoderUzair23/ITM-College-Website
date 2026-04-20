@@ -1,0 +1,113 @@
+@model ITMCollege.Models.Student
+@using ITMCollege.Models
+@{
+    ViewData["Title"] = "Admission Status";
+}
+
+<section class="itm-page-hero">
+    <div class="container text-center">
+        <h1 class="itm-page-hero-title">Check Admission Status</h1>
+        <p class="itm-page-hero-sub">Enter your Admission ID to view your application status.</p>
+    </div>
+</section>
+
+<section class="itm-section">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-lg-6">
+                <!-- Search form -->
+                <form asp-action="Status" method="get" class="itm-form-card mb-4">
+                    <label class="form-label itm-label fw-semibold">Enter Your Admission ID</label>
+                    <div class="input-group">
+                        <span class="input-group-text bg-white border-end-0"><i class="bi bi-search itm-gold"></i></span>
+                        <input type="text" name="uniqueId" value="@Context.Request.Query["uniqueId"]"
+                               class="form-control itm-input border-start-0 ps-0"
+                               placeholder="e.g. ITM-2024-48291" required />
+                        <button type="submit" class="btn itm-btn-gold px-4">Search</button>
+                    </div>
+                </form>
+
+                @if (TempData["Error"] != null)
+                {
+                    <div class="alert alert-danger"><i class="bi bi-exclamation-triangle me-2"></i>@TempData["Error"]</div>
+                }
+
+                @if (Model != null)
+                {
+                    <div class="itm-status-card">
+                        <div class="d-flex justify-content-between align-items-start mb-3">
+                            <div>
+                                <h5 class="fw-bold mb-0">@Model.Name</h5>
+                                <code class="small text-muted">@Model.StudentId</code>
+                            </div>
+                            @{
+                                var statusClass = Model.Status switch
+                                {
+                                    AdmissionStatus.Accepted => "bg-success",
+                                    AdmissionStatus.Rejected => "bg-danger",
+                                    _ => "bg-warning text-dark"
+                                };
+                                var statusIcon = Model.Status switch
+                                {
+                                    AdmissionStatus.Accepted => "bi-check-circle-fill",
+                                    AdmissionStatus.Rejected => "bi-x-circle-fill",
+                                    _ => "bi-hourglass-split"
+                                };
+                            }
+                            <span class="badge @statusClass fs-6 px-3 py-2">
+                                <i class="bi @statusIcon me-1"></i>@Model.Status
+                            </span>
+                        </div>
+                        <hr />
+                        <div class="row g-2 small text-muted">
+                            <div class="col-6"><strong>Applied For:</strong> @Model.AdmissionFor</div>
+                            <div class="col-6"><strong>Applied On:</strong> @Model.CreatedAt.ToString("dd MMM yyyy")</div>
+                            <div class="col-6"><strong>Gender:</strong> @Model.Gender</div>
+                            <div class="col-6"><strong>Date of Birth:</strong> @Model.DateOfBirth.ToString("dd MMM yyyy")</div>
+                        </div>
+                        @if (Model.Status == AdmissionStatus.Accepted)
+                        {
+                            <div class="mt-4">
+                                @if (Model.SubjectSelection == null)
+                                {
+                                    <div class="alert alert-success small mb-3">
+                                        <i class="bi bi-check-circle-fill me-2"></i>
+                                        Congratulations! Your admission has been accepted. Please proceed to select your subjects.
+                                    </div>
+                                    <a asp-action="Proceed" asp-route-uniqueId="@Model.StudentId"
+                                       class="btn itm-btn-gold w-100">
+                                        <i class="bi bi-arrow-right-circle me-2"></i>Proceed to Subject Selection
+                                    </a>
+                                }
+                                else
+                                {
+                                    <div class="alert alert-info small mb-3">
+                                        <i class="bi bi-info-circle-fill me-2"></i>Subjects already selected.
+                                    </div>
+                                    <a asp-action="PrintForm" asp-route-uniqueId="@Model.StudentId"
+                                       class="btn itm-btn-gold w-100">
+                                        <i class="bi bi-printer me-2"></i>Print Admission Form
+                                    </a>
+                                }
+                            </div>
+                        }
+                        @if (Model.Status == AdmissionStatus.Rejected)
+                        {
+                            <div class="alert alert-danger small mt-3">
+                                <i class="bi bi-x-circle-fill me-2"></i>
+                                We regret to inform you that your application has not been selected. You may contact the admissions office for further information.
+                            </div>
+                        }
+                        @if (Model.Status == AdmissionStatus.Pending)
+                        {
+                            <div class="alert alert-warning small mt-3">
+                                <i class="bi bi-hourglass-split me-2"></i>
+                                Your application is under review. Please check back after a few days.
+                            </div>
+                        }
+                    </div>
+                }
+            </div>
+        </div>
+    </div>
+</section>

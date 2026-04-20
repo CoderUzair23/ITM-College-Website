@@ -1,0 +1,42 @@
+@model ITMCollege.Models.Course
+@{
+    ViewData["Title"] = Model.CourseName;
+}
+
+<section class="itm-page-hero">
+    <div class="container text-center">
+        <h1 class="itm-page-hero-title">@Model.CourseName</h1>
+        <p class="itm-page-hero-sub">Course Details</p>
+    </div>
+</section>
+
+<section class="itm-section">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-lg-8">
+                <div class="itm-detail-card">
+                    <div class="d-flex align-items-center gap-3 mb-4">
+                        <div class="itm-course-icon-lg"><i class="bi bi-mortarboard-fill"></i></div>
+                        <div>
+                            <h2 class="fw-bold mb-0">@Model.CourseName</h2>
+                            <span class="itm-badge-navy mt-1 d-inline-block">@Model.Duration</span>
+                        </div>
+                    </div>
+                    <hr />
+                    <h5 class="fw-semibold mb-2">About this Programme</h5>
+                    <p class="text-muted mb-4">@Model.Description</p>
+                    <h5 class="fw-semibold mb-2">Eligibility Criteria</h5>
+                    <p class="text-muted mb-4">@Model.Eligibility</p>
+                    <div class="d-flex gap-3 flex-wrap">
+                        <a asp-controller="Admission" asp-action="Index" class="btn itm-btn-gold px-4">
+                            <i class="bi bi-pencil-square me-2"></i>Apply Now
+                        </a>
+                        <a asp-controller="Courses" asp-action="Index" class="btn itm-btn-outline-navy px-4">
+                            <i class="bi bi-arrow-left me-2"></i>Back to Courses
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>

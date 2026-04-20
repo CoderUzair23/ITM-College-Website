@@ -1,0 +1,14 @@
+@using ITMCollege.Models
+@model Faculty
+<div class="itm-faculty-card h-100">
+    <div class="itm-faculty-img-wrap">
+        <img src="@(string.IsNullOrEmpty(Model.ProfileImage) ? "/images/faculty/default.png" : Model.ProfileImage)"
+             alt="@Model.Name" class="itm-faculty-img" />
+    </div>
+    <div class="itm-faculty-body text-center">
+        <h6 class="fw-bold mb-1">@Model.Name</h6>
+        <p class="text-muted small mb-2">@Model.Designation</p>
+        <span class="itm-badge-navy small">@Model.Department?.DepartmentName</span>
+        <p class="small text-muted mt-2 mb-0">@Model.Qualification</p>
+    </div>
+</div>

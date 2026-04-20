@@ -1,0 +1,85 @@
+@model IEnumerable<ITMCollege.Models.Student>
+@using ITMCollege.Models
+@{
+    ViewData["Title"] = "Manage Admissions";
+    Layout = "_AdminLayout";
+}
+
+<div class="admin-page-header d-flex justify-content-between align-items-center">
+    <div>
+        <h2 class="fw-bold mb-0"><i class="bi bi-file-earmark-person me-2"></i>Admissions</h2>
+        <p class="text-muted mb-0">Review and update admission application statuses.</p>
+    </div>
+</div>
+
+<!-- Filter Tabs -->
+<ul class="nav nav-pills mb-3 gap-1">
+    <li class="nav-item"><a class="nav-link @(ViewBag.CurrentStatus == null ? "active" : "")" asp-action="ManageAdmissions">All (@Model.Count())</a></li>
+    <li class="nav-item"><a class="nav-link @(ViewBag.CurrentStatus == "Pending" ? "active" : "")" asp-action="ManageAdmissions" asp-route-status="Pending">Pending</a></li>
+    <li class="nav-item"><a class="nav-link @(ViewBag.CurrentStatus == "Accepted" ? "active" : "")" asp-action="ManageAdmissions" asp-route-status="Accepted">Accepted</a></li>
+    <li class="nav-item"><a class="nav-link @(ViewBag.CurrentStatus == "Rejected" ? "active" : "")" asp-action="ManageAdmissions" asp-route-status="Rejected">Rejected</a></li>
+</ul>
+
+<div class="itm-admin-table-card">
+    <div class="table-responsive">
+        <table class="table table-hover align-middle mb-0">
+            <thead class="table-light">
+                <tr>
+                    <th>Admission ID</th>
+                    <th>Name</th>
+                    <th>Applied For</th>
+                    <th>Applied On</th>
+                    <th>Status</th>
+                    <th>Change Status</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var s in Model)
+                {
+                    <tr>
+                        <td><code>@s.StudentId</code></td>
+                        <td>
+                            <div class="fw-semibold">@s.Name</div>
+                            <small class="text-muted">@s.Gender | DOB: @s.DateOfBirth.ToString("dd MMM yyyy")</small>
+                        </td>
+                        <td>@s.AdmissionFor</td>
+                        <td>@s.CreatedAt.ToString("dd MMM yyyy")</td>
+                        <td>
+                            @{
+                                var cls = s.Status switch { AdmissionStatus.Accepted => "bg-success", AdmissionStatus.Rejected => "bg-danger", _ => "bg-warning text-dark" };
+                            }
+                            <span class="badge @cls">@s.Status</span>
+                        </td>
+                        <td>
+                            <div class="d-flex gap-1">
+                                @foreach (var status in new[] { "Pending", "Accepted", "Rejected" })
+                                {
+                                    if (s.Status.ToString() != status)
+                                    {
+                                        <form asp-action="ChangeStatus" method="post" class="d-inline">
+                                            @Html.AntiForgeryToken()
+                                            <input type="hidden" name="id" value="@s.StudentId" />
+                                            <input type="hidden" name="status" value="@status" />
+                                            <button type="submit" class="btn btn-xs @(status == "Accepted" ? "btn-success" : status == "Rejected" ? "btn-danger" : "btn-warning") btn-sm py-0 px-2"
+                                                    onclick="return confirm('Set status to @status for @s.Name?')">
+                                                @status
+                                            </button>
+                                        </form>
+                                    }
+                                }
+                                <a asp-controller="Admission" asp-action="PrintForm" asp-route-uniqueId="@s.StudentId"
+                                   class="btn btn-sm btn-outline-secondary py-0 px-2" target="_blank">
+                                    <i class="bi bi-printer"></i>
+                                </a>
+                            </div>
+                        </td>
+                    </tr>
+                }
+                @if (!Model.Any())
+                {
+                    <tr><td colspan="6" class="text-center text-muted py-4">No applications found.</td></tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>

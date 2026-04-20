@@ -1,0 +1,45 @@
+@model IEnumerable<ITMCollege.Models.Achievement>
+@{
+    ViewData["Title"] = "Manage Achievements";
+    Layout = "_AdminLayout";
+}
+
+<div class="admin-page-header d-flex justify-content-between align-items-center">
+    <div>
+        <h2 class="fw-bold mb-0"><i class="bi bi-trophy me-2"></i>Achievements</h2>
+        <p class="text-muted mb-0">Manage college achievements and milestones.</p>
+    </div>
+    <a asp-action="CreateAchievement" class="btn itm-btn-gold"><i class="bi bi-plus-lg me-1"></i>Add Achievement</a>
+</div>
+
+<div class="itm-admin-table-card">
+    <div class="table-responsive">
+        <table class="table table-hover align-middle mb-0">
+            <thead class="table-light">
+                <tr><th>Title</th><th>Date</th><th>Description</th><th class="text-end">Actions</th></tr>
+            </thead>
+            <tbody>
+                @foreach (var a in Model)
+                {
+                    <tr>
+                        <td class="fw-semibold">@a.Title</td>
+                        <td><span class="itm-badge-gold">@a.Date.ToString("dd MMM yyyy")</span></td>
+                        <td class="text-muted small">@(a.Description.Length > 70 ? a.Description[..70] + "…" : a.Description)</td>
+                        <td class="text-end">
+                            <a asp-action="EditAchievement" asp-route-id="@a.AchievementId" class="btn btn-sm btn-outline-primary me-1"><i class="bi bi-pencil"></i></a>
+                            <form asp-action="DeleteAchievement" method="post" class="d-inline">
+                                @Html.AntiForgeryToken()
+                                <input type="hidden" name="id" value="@a.AchievementId" />
+                                <button type="submit" class="btn btn-sm btn-outline-danger"
+                                        onclick="return confirm('Delete achievement: @a.Title?')">
+                                    <i class="bi bi-trash"></i>
+                                </button>
+                            </form>
+                        </td>
+                    </tr>
+                }
+                @if (!Model.Any()) { <tr><td colspan="4" class="text-center text-muted py-4">No achievements added yet.</td></tr> }
+            </tbody>
+        </table>
+    </div>
+</div>

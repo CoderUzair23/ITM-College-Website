@@ -1,0 +1,116 @@
+@model ITMCollege.ViewModels.AdminDashboardViewModel
+@{
+    ViewData["Title"] = "Dashboard";
+    Layout = "_AdminLayout";
+}
+
+<div class="admin-page-header">
+    <h2 class="fw-bold mb-0"><i class="bi bi-speedometer2 me-2"></i>Dashboard</h2>
+    <p class="text-muted mb-0">Welcome back — here's an overview of ITM College</p>
+</div>
+
+<!-- Stat Cards Row 1 -->
+<div class="row g-3 mb-4">
+    <div class="col-sm-6 col-xl-3">
+        <div class="itm-admin-stat-card" style="--accent:#0a2463">
+            <div class="itm-admin-stat-icon"><i class="bi bi-file-earmark-person"></i></div>
+            <div class="itm-admin-stat-num">@Model.TotalStudents</div>
+            <div class="itm-admin-stat-label">Total Applications</div>
+        </div>
+    </div>
+    <div class="col-sm-6 col-xl-3">
+        <div class="itm-admin-stat-card" style="--accent:#f6c90e">
+            <div class="itm-admin-stat-icon" style="background:rgba(246,201,14,.15);color:#f6c90e"><i class="bi bi-hourglass-split"></i></div>
+            <div class="itm-admin-stat-num">@Model.PendingAdmissions</div>
+            <div class="itm-admin-stat-label">Pending Admissions</div>
+        </div>
+    </div>
+    <div class="col-sm-6 col-xl-3">
+        <div class="itm-admin-stat-card" style="--accent:#28a745">
+            <div class="itm-admin-stat-icon" style="background:rgba(40,167,69,.15);color:#28a745"><i class="bi bi-check-circle"></i></div>
+            <div class="itm-admin-stat-num">@Model.AcceptedAdmissions</div>
+            <div class="itm-admin-stat-label">Accepted</div>
+        </div>
+    </div>
+    <div class="col-sm-6 col-xl-3">
+        <div class="itm-admin-stat-card" style="--accent:#dc3545">
+            <div class="itm-admin-stat-icon" style="background:rgba(220,53,69,.15);color:#dc3545"><i class="bi bi-x-circle"></i></div>
+            <div class="itm-admin-stat-num">@Model.RejectedAdmissions</div>
+            <div class="itm-admin-stat-label">Rejected</div>
+        </div>
+    </div>
+</div>
+
+<!-- Stat Cards Row 2 -->
+<div class="row g-3 mb-4">
+    <div class="col-sm-6 col-lg-4">
+        <div class="itm-admin-info-card">
+            <i class="bi bi-book text-primary"></i>
+            <div>
+                <div class="fw-bold fs-5">@Model.TotalCourses</div>
+                <div class="text-muted small">Courses</div>
+            </div>
+            <a asp-action="ManageCourses" class="ms-auto btn btn-sm btn-outline-primary">Manage</a>
+        </div>
+    </div>
+    <div class="col-sm-6 col-lg-4">
+        <div class="itm-admin-info-card">
+            <i class="bi bi-building text-info"></i>
+            <div>
+                <div class="fw-bold fs-5">@Model.TotalDepartments</div>
+                <div class="text-muted small">Departments</div>
+            </div>
+            <a asp-action="ManageDepartments" class="ms-auto btn btn-sm btn-outline-info">Manage</a>
+        </div>
+    </div>
+    <div class="col-sm-6 col-lg-4">
+        <div class="itm-admin-info-card">
+            <i class="bi bi-people text-success"></i>
+            <div>
+                <div class="fw-bold fs-5">@Model.TotalFaculty</div>
+                <div class="text-muted small">Faculty Members</div>
+            </div>
+            <a asp-action="ManageFaculty" class="ms-auto btn btn-sm btn-outline-success">Manage</a>
+        </div>
+    </div>
+    <div class="col-sm-6 col-lg-4">
+        <div class="itm-admin-info-card">
+            <i class="bi bi-calendar-event text-warning"></i>
+            <div>
+                <div class="fw-bold fs-5">@Model.TotalEvents</div>
+                <div class="text-muted small">Events</div>
+            </div>
+            <a asp-action="ManageEvents" class="ms-auto btn btn-sm btn-outline-warning">Manage</a>
+        </div>
+    </div>
+    <div class="col-sm-6 col-lg-4">
+        <div class="itm-admin-info-card">
+            <i class="bi bi-chat-dots text-secondary"></i>
+            <div>
+                <div class="fw-bold fs-5">@Model.TotalFeedbacks</div>
+                <div class="text-muted small">Feedback Received</div>
+            </div>
+        </div>
+    </div>
+    <div class="col-sm-6 col-lg-4">
+        <div class="itm-admin-info-card">
+            <i class="bi bi-person-check text-danger"></i>
+            <div>
+                <div class="fw-bold fs-5">@Model.TotalRegisteredStudents</div>
+                <div class="text-muted small">Registered Students</div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Quick Actions -->
+<div class="itm-admin-quick-actions">
+    <h6 class="fw-bold mb-3">Quick Actions</h6>
+    <div class="d-flex gap-2 flex-wrap">
+        <a asp-action="ManageAdmissions" class="btn btn-sm btn-primary"><i class="bi bi-file-earmark-person me-1"></i>View Admissions</a>
+        <a asp-action="CreateEvent" class="btn btn-sm btn-outline-secondary"><i class="bi bi-plus me-1"></i>Add Event</a>
+        <a asp-action="CreateCourse" class="btn btn-sm btn-outline-secondary"><i class="bi bi-plus me-1"></i>Add Course</a>
+        <a asp-action="CreateFaculty" class="btn btn-sm btn-outline-secondary"><i class="bi bi-plus me-1"></i>Add Faculty</a>
+        <a asp-action="CreateDepartment" class="btn btn-sm btn-outline-secondary"><i class="bi bi-plus me-1"></i>Add Department</a>
+    </div>
+</div>

@@ -1,0 +1,55 @@
+@model ITMCollege.ViewModels.FeedbackViewModel
+@{
+    ViewData["Title"] = "Feedback";
+}
+
+<section class="itm-page-hero">
+    <div class="container text-center">
+        <h1 class="itm-page-hero-title">Share Your Feedback</h1>
+        <p class="itm-page-hero-sub">Your thoughts help us improve. We read every message.</p>
+    </div>
+</section>
+
+<section class="itm-section">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-lg-6">
+                <div class="itm-form-card">
+                    <div class="text-center mb-4">
+                        <div class="itm-portal-icon mx-auto mb-3" style="background:linear-gradient(135deg,#f6c90e,#e8a000)">
+                            <i class="bi bi-chat-heart-fill"></i>
+                        </div>
+                        <h4 class="fw-bold">We Value Your Opinion</h4>
+                    </div>
+                    <form asp-action="Submit" method="post">
+                        @Html.AntiForgeryToken()
+                        <div asp-validation-summary="ModelOnly" class="alert alert-danger py-2 small"></div>
+                        <div class="mb-3">
+                            <label asp-for="Name" class="form-label itm-label"></label>
+                            <input asp-for="Name" class="form-control itm-input" placeholder="Your full name" />
+                            <span asp-validation-for="Name" class="text-danger small"></span>
+                        </div>
+                        <div class="mb-3">
+                            <label asp-for="Email" class="form-label itm-label"></label>
+                            <input asp-for="Email" type="email" class="form-control itm-input" placeholder="your@email.com" />
+                            <span asp-validation-for="Email" class="text-danger small"></span>
+                        </div>
+                        <div class="mb-4">
+                            <label asp-for="Message" class="form-label itm-label"></label>
+                            <textarea asp-for="Message" class="form-control itm-input" rows="5"
+                                      placeholder="Share your experience, suggestions or concerns…"></textarea>
+                            <span asp-validation-for="Message" class="text-danger small"></span>
+                        </div>
+                        <button type="submit" class="btn itm-btn-gold w-100 btn-lg">
+                            <i class="bi bi-send-fill me-2"></i>Submit Feedback
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

@@ -1,0 +1,36 @@
+@model IEnumerable<ITMCollege.Models.Faculty>
+@{
+    ViewData["Title"] = "Faculty";
+    var grouped = Model.GroupBy(f => f.Department?.DepartmentName ?? "General");
+}
+
+<section class="itm-page-hero">
+    <div class="container text-center">
+        <h1 class="itm-page-hero-title">Our Faculty</h1>
+        <p class="itm-page-hero-sub">Meet the dedicated educators shaping the minds of tomorrow.</p>
+    </div>
+</section>
+
+<section class="itm-section">
+    <div class="container">
+        @foreach (var group in grouped)
+        {
+            <div class="mb-5">
+                <div class="itm-dept-group-header">
+                    <i class="bi bi-building me-2"></i>@group.Key Department
+                </div>
+                <div class="row g-4 mt-1">
+                    @foreach (var faculty in group)
+                    {
+                        <div class="col-sm-6 col-md-4 col-lg-3">
+                            <a asp-controller="Faculty" asp-action="Details" asp-route-id="@faculty.FacultyId"
+                               class="text-decoration-none">
+                                @await Html.PartialAsync("_FacultyCard", faculty)
+                            </a>
+                        </div>
+                    }
+                </div>
+            </div>
+        }
+    </div>
+</section>

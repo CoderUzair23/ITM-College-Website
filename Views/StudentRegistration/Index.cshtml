@@ -1,0 +1,67 @@
+@model ITMCollege.ViewModels.RegisteredStudentViewModel
+@{
+    ViewData["Title"] = "Student Portal Registration";
+}
+
+<section class="itm-page-hero">
+    <div class="container text-center">
+        <h1 class="itm-page-hero-title">Student Portal</h1>
+        <p class="itm-page-hero-sub">Register using your unique Student ID to access notices, assignments, and timetables.</p>
+    </div>
+</section>
+
+<section class="itm-section">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-lg-5">
+                <div class="itm-form-card">
+                    <div class="text-center mb-4">
+                        <div class="itm-portal-icon mx-auto mb-3"><i class="bi bi-person-badge-fill"></i></div>
+                        <h4 class="fw-bold">Register for Student Portal</h4>
+                        <p class="text-muted small">Use your officially assigned Student Registration ID.</p>
+                    </div>
+                    <form asp-action="Register" method="post">
+                        @Html.AntiForgeryToken()
+                        <div asp-validation-summary="ModelOnly" class="alert alert-danger py-2 small"></div>
+
+                        <div class="mb-3">
+                            <label asp-for="RegistrationId" class="form-label itm-label"></label>
+                            <input asp-for="RegistrationId" class="form-control itm-input" placeholder="e.g. STU-2024-001" />
+                            <span asp-validation-for="RegistrationId" class="text-danger small"></span>
+                        </div>
+                        <div class="mb-3">
+                            <label asp-for="Name" class="form-label itm-label"></label>
+                            <input asp-for="Name" class="form-control itm-input" placeholder="Your full name" />
+                            <span asp-validation-for="Name" class="text-danger small"></span>
+                        </div>
+                        <div class="mb-3">
+                            <label asp-for="Email" class="form-label itm-label"></label>
+                            <input asp-for="Email" type="email" class="form-control itm-input" placeholder="your@email.com" />
+                            <span asp-validation-for="Email" class="text-danger small"></span>
+                        </div>
+                        <div class="mb-4">
+                            <label asp-for="Phone" class="form-label itm-label"></label>
+                            <input asp-for="Phone" type="tel" class="form-control itm-input" placeholder="+91 XXXXX XXXXX" />
+                            <span asp-validation-for="Phone" class="text-danger small"></span>
+                        </div>
+                        <button type="submit" class="btn itm-btn-gold w-100 btn-lg">
+                            <i class="bi bi-box-arrow-in-right me-2"></i>Register & Enter Portal
+                        </button>
+                    </form>
+                </div>
+                <div class="text-center mt-3">
+                    <p class="small text-muted">Already registered?</p>
+                    <form asp-action="Dashboard" method="get" class="d-flex gap-2">
+                        <input type="text" name="registrationId" class="form-control itm-input"
+                               placeholder="Enter your Registration ID" />
+                        <button type="submit" class="btn itm-btn-outline-navy">Go</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

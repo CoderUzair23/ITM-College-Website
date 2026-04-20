@@ -1,0 +1,13 @@
+@using ITMCollege.Models
+@model Event
+<div class="itm-event-card h-100">
+    <div class="itm-event-date-badge">
+        <span class="itm-event-day">@Model.EventDate.Day</span>
+        <span class="itm-event-month">@Model.EventDate.ToString("MMM")</span>
+    </div>
+    <div class="itm-event-body">
+        <h6 class="fw-bold mb-1">@Model.Title</h6>
+        <p class="text-muted small mb-2">@(Model.Description.Length > 80 ? Model.Description[..80] + "…" : Model.Description)</p>
+        <small class="itm-gold fw-semibold"><i class="bi bi-calendar3 me-1"></i>@Model.EventDate.ToString("dddd, dd MMMM yyyy")</small>
+    </div>
+</div>

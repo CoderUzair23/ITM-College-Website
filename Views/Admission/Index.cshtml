@@ -1,0 +1,170 @@
+@model ITMCollege.ViewModels.AdmissionViewModel
+@{
+    ViewData["Title"] = "Online Admission";
+}
+
+<section class="itm-page-hero">
+    <div class="container text-center">
+        <h1 class="itm-page-hero-title">Online Admission</h1>
+        <p class="itm-page-hero-sub">Fill in the form below to apply. You will receive a unique Admission ID on submission.</p>
+    </div>
+</section>
+
+<section class="itm-section">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-lg-9">
+
+                <!-- Progress Indicator -->
+                <div class="itm-admission-steps mb-4">
+                    <div class="itm-step active"><span>1</span> Personal Details</div>
+                    <div class="itm-step-line"></div>
+                    <div class="itm-step"><span>2</span> Academic Record</div>
+                    <div class="itm-step-line"></div>
+                    <div class="itm-step"><span>3</span> Sports Details</div>
+                </div>
+
+                <form asp-action="Submit" method="post" class="itm-form-card" id="admissionForm">
+                    @Html.AntiForgeryToken()
+                    <div asp-validation-summary="ModelOnly" class="alert alert-danger py-2 small"></div>
+
+                    <!-- Section 1: Personal Details -->
+                    <div class="itm-form-section">
+                        <h5 class="itm-form-section-title"><i class="bi bi-person-fill me-2"></i>Personal Details</h5>
+                        <div class="row g-3">
+                            <div class="col-md-12">
+                                <label asp-for="Name" class="form-label itm-label"></label>
+                                <input asp-for="Name" class="form-control itm-input" placeholder="Enter your full name" />
+                                <span asp-validation-for="Name" class="text-danger small"></span>
+                            </div>
+                            <div class="col-md-6">
+                                <label asp-for="FatherName" class="form-label itm-label"></label>
+                                <input asp-for="FatherName" class="form-control itm-input" placeholder="Father's full name" />
+                                <span asp-validation-for="FatherName" class="text-danger small"></span>
+                            </div>
+                            <div class="col-md-6">
+                                <label asp-for="MotherName" class="form-label itm-label"></label>
+                                <input asp-for="MotherName" class="form-control itm-input" placeholder="Mother's full name" />
+                                <span asp-validation-for="MotherName" class="text-danger small"></span>
+                            </div>
+                            <div class="col-md-6">
+                                <label asp-for="DateOfBirth" class="form-label itm-label"></label>
+                                <input asp-for="DateOfBirth" type="date" class="form-control itm-input" max="@DateTime.Today.ToString("yyyy-MM-dd")" />
+                                <span asp-validation-for="DateOfBirth" class="text-danger small"></span>
+                            </div>
+                            <div class="col-md-6">
+                                <label asp-for="Gender" class="form-label itm-label"></label>
+                                <select asp-for="Gender" class="form-select itm-input">
+                                    <option value="">-- Select Gender --</option>
+                                    <option value="Male">Male</option>
+                                    <option value="Female">Female</option>
+                                    <option value="Other">Other</option>
+                                </select>
+                                <span asp-validation-for="Gender" class="text-danger small"></span>
+                            </div>
+                            <div class="col-md-6">
+                                <label asp-for="ResidentialAddress" class="form-label itm-label"></label>
+                                <textarea asp-for="ResidentialAddress" class="form-control itm-input" rows="2" placeholder="Current residential address"></textarea>
+                                <span asp-validation-for="ResidentialAddress" class="text-danger small"></span>
+                            </div>
+                            <div class="col-md-6">
+                                <label asp-for="PermanentAddress" class="form-label itm-label"></label>
+                                <textarea asp-for="PermanentAddress" class="form-control itm-input" rows="2" placeholder="Permanent address"></textarea>
+                                <span asp-validation-for="PermanentAddress" class="text-danger small"></span>
+                            </div>
+                            <div class="col-md-12">
+                                <label asp-for="AdmissionFor" class="form-label itm-label"></label>
+                                <select asp-for="AdmissionFor" class="form-select itm-input">
+                                    <option value="">-- Select Stream/Field --</option>
+                                    <option>B.Sc. Chemistry</option>
+                                    <option>B.A. Economics</option>
+                                    <option>B.A. Psychology</option>
+                                    <option>M.Sc. Mathematics</option>
+                                    <option>Diploma in French</option>
+                                </select>
+                                <span asp-validation-for="AdmissionFor" class="text-danger small"></span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Section 2: Academic Record -->
+                    <div class="itm-form-section">
+                        <h5 class="itm-form-section-title"><i class="bi bi-journal-text me-2"></i>Academic Record</h5>
+                        <div class="row g-3">
+                            <div class="col-md-6">
+                                <label asp-for="University" class="form-label itm-label"></label>
+                                <input asp-for="University" class="form-control itm-input" placeholder="Name of university/board" />
+                                <span asp-validation-for="University" class="text-danger small"></span>
+                            </div>
+                            <div class="col-md-6">
+                                <label asp-for="EnrollmentNumber" class="form-label itm-label"></label>
+                                <input asp-for="EnrollmentNumber" class="form-control itm-input" placeholder="Enrollment / Roll number" />
+                                <span asp-validation-for="EnrollmentNumber" class="text-danger small"></span>
+                            </div>
+                            <div class="col-md-4">
+                                <label asp-for="Center" class="form-label itm-label"></label>
+                                <input asp-for="Center" class="form-control itm-input" placeholder="Exam center" />
+                            </div>
+                            <div class="col-md-4">
+                                <label asp-for="Stream" class="form-label itm-label"></label>
+                                <input asp-for="Stream" class="form-control itm-input" placeholder="e.g. Science" />
+                                <span asp-validation-for="Stream" class="text-danger small"></span>
+                            </div>
+                            <div class="col-md-4">
+                                <label asp-for="Field" class="form-label itm-label"></label>
+                                <input asp-for="Field" class="form-control itm-input" placeholder="e.g. PCM" />
+                                <span asp-validation-for="Field" class="text-danger small"></span>
+                            </div>
+                            <div class="col-md-4">
+                                <label asp-for="MarksSecured" class="form-label itm-label"></label>
+                                <input asp-for="MarksSecured" type="number" class="form-control itm-input" placeholder="e.g. 480" />
+                                <span asp-validation-for="MarksSecured" class="text-danger small"></span>
+                            </div>
+                            <div class="col-md-4">
+                                <label asp-for="OutOf" class="form-label itm-label"></label>
+                                <input asp-for="OutOf" type="number" class="form-control itm-input" placeholder="e.g. 500" />
+                                <span asp-validation-for="OutOf" class="text-danger small"></span>
+                            </div>
+                            <div class="col-md-4">
+                                <label asp-for="ClassObtained" class="form-label itm-label"></label>
+                                <select asp-for="ClassObtained" class="form-select itm-input">
+                                    <option value="">-- Select Class --</option>
+                                    <option>First Class with Distinction</option>
+                                    <option>First Class</option>
+                                    <option>Second Class</option>
+                                    <option>Pass Class</option>
+                                </select>
+                                <span asp-validation-for="ClassObtained" class="text-danger small"></span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Section 3: Sports Details (Optional) -->
+                    <div class="itm-form-section">
+                        <h5 class="itm-form-section-title"><i class="bi bi-trophy me-2"></i>Sports Details <span class="badge bg-secondary fw-normal ms-2">Optional</span></h5>
+                        <div class="row g-3">
+                            <div class="col-md-6">
+                                <label asp-for="SportName" class="form-label itm-label"></label>
+                                <input asp-for="SportName" class="form-control itm-input" placeholder="e.g. Cricket, Athletics" />
+                            </div>
+                            <div class="col-md-6">
+                                <label asp-for="SportAchievement" class="form-label itm-label"></label>
+                                <input asp-for="SportAchievement" class="form-control itm-input" placeholder="e.g. State Champion 2023" />
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="text-center mt-4">
+                        <button type="submit" class="btn itm-btn-gold btn-lg px-5" id="submitAdmission">
+                            <i class="bi bi-send-fill me-2"></i>Submit Application
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</section>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}
